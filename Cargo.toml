@@ -1,0 +1,7 @@
+[workspace]
+members = ["server", "web", "shared"]
+resolver = "2"
+
+[profile.release.package.rudelguck-web]
+opt-level = "s"
+codegen-units = 1

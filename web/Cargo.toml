@@ -1,0 +1,22 @@
+[package]
+name = "rudelguck-web"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "rudelguck-client"
+path = "src/main.rs"
+
+[dependencies]
+rudelguck-media = { path = "../shared" }
+leptos = { version = "0.8", features = ["csr"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+sha2 = "0.10"
+unicode-segmentation = "1"
+gloo-net = "0.6"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Screen", "Performance", "HtmlTextAreaElement", "KeyboardEvent", "Document", "Location", "History", "Storage", "WebSocket", "MessageEvent", "Event", "PageTransitionEvent", "CloseEvent", "HtmlMediaElement", "MediaError", "TimeRanges", "HtmlVideoElement", "HtmlInputElement", "File", "FileList", "Blob", "BlobPropertyBag", "Url", "EventTarget", "DragEvent", "DataTransfer", "Navigator", "HtmlElement", "DomException", "Clipboard"] }

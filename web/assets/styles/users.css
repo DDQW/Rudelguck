@@ -1,0 +1,169 @@
+/* Registered viewer accounts */
+
+.users-panel {
+  padding: var(--panel-inset);
+}
+
+.users-panel > * {
+  width: min(100%, 760px);
+}
+
+.users-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.users-heading h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.users-summary {
+  margin: 5px 0 0;
+  color: #a9b4c5;
+  font-size: 13px;
+}
+
+.users-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.users-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.users-table :is(th, td) {
+  padding: 10px 12px 10px 0;
+  text-align: start;
+  vertical-align: middle;
+  border-bottom: 1px solid #343943;
+  overflow-wrap: anywhere;
+}
+
+.users-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.users-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1c1f25;
+  color: #b8c2d0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.users-table tbody th {
+  font-weight: 500;
+}
+
+.users-table thead th:first-child {
+  width: 40%;
+}
+
+.users-table thead th:nth-child(2) {
+  width: 18%;
+}
+
+.users-table thead th:nth-child(3) {
+  width: 22%;
+}
+
+.users-table thead th:nth-child(4) {
+  width: 20%;
+}
+
+.users-online-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 8px;
+  color: #8fd8a8;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.users-presence {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #68cd8d;
+  box-shadow: 0 0 0 2px rgba(104, 205, 141, .14);
+}
+
+.users-status {
+  color: #b8c2d0;
+}
+
+.users-status-restricted {
+  color: #f0b0aa;
+}
+
+.users-registered {
+  color: #a9b4c5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.users-empty,
+.users-error,
+.users-note {
+  margin: 6px 0 0;
+  color: #a9b4c5;
+  font-size: 13px;
+}
+
+.users-error {
+  color: #f3b4af;
+  margin-bottom: 12px;
+}
+
+.users-note {
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .users-panel > * {
+    width: 100%;
+  }
+
+  .users-table {
+    font-size: 12px;
+  }
+
+  .users-table :is(th, td) {
+    padding: 9px 6px 9px 0;
+  }
+
+  .users-table thead th:first-child {
+    width: 36%;
+  }
+
+  .users-table thead th:nth-child(2) {
+    width: 16%;
+  }
+
+  .users-table thead th:nth-child(3) {
+    width: 26%;
+  }
+
+  .users-table thead th:nth-child(4) {
+    width: 22%;
+  }
+
+  .users-registered {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,9 @@
+# Build output
+/target/
+
+# Trunk's build lock
+web/dist/.trunk-lock
+
+# IDE and macOS metadata
+/.idea/
+.DS_Store
