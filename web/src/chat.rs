@@ -15,6 +15,7 @@ fn HostCrown() -> impl IntoView {
 }
 
 const CHAT_PAGE_SIZE: usize = 100;
+const HISTORY_LOAD_MARGIN: f64 = 160.0;
 
 #[derive(Clone)]
 struct ChatPage {
@@ -191,6 +192,24 @@ pub(crate) fn Chat(
     chat_done: ReadSignal<bool>,
     on_account: Callback<()>,
 ) -> impl IntoView {
+    let scroller = NodeRef::<html::Div>::new();
+    let messages = NodeRef::<html::Div>::new();
+    // Older pages load when the top of the history is scrolled into view, so the chat
+    // needs no separate "Earlier messages" control above the log.
+    let on_scroll = move |_| {
+        if chat_done.get_untracked() {
+            return;
+        }
+        let Some((scroller, messages)) = scroller.get_untracked().zip(messages.get_untracked())
+        else {
+            return;
+        };
+        let offset =
+            messages.get_bounding_client_rect().top() - scroller.get_bounding_client_rect().top();
+        if offset > -HISTORY_LOAD_MARGIN {
+            load_older_chat(ui);
+        }
+    };
     view! {
         <section class="chat">
             <div class="chat-main">
@@ -210,11 +229,8 @@ pub(crate) fn Chat(
                     </ul>
                 </div>
                 <div class="conversation">
-                    <button class="button-compact history-more" hidden=move || ui.chat_cursor.get().is_none() || chat_done.get()
-                        disabled=move || ui.chat_loading.get()
-                        on:click=move |_| load_older_chat(ui)>"Earlier messages"</button>
-                    <div class="chat-scroll">
-                        <div class="chat-messages" role="list">
+                    <div class="chat-scroll" node_ref=scroller on:scroll=on_scroll>
+                        <div class="chat-messages" role="list" node_ref=messages>
                             <For
                                 each=move || ui.chat.pages.get()
                                 key=|page| page.key

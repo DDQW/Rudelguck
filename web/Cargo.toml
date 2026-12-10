@@ -19,4 +19,4 @@ gloo-net = "0.6"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["Window", "Screen", "Performance", "HtmlTextAreaElement", "KeyboardEvent", "Document", "Location", "History", "Storage", "WebSocket", "MessageEvent", "Event", "PageTransitionEvent", "CloseEvent", "HtmlMediaElement", "MediaError", "TimeRanges", "HtmlVideoElement", "HtmlInputElement", "File", "FileList", "Blob", "BlobPropertyBag", "Url", "EventTarget", "DragEvent", "DataTransfer", "Navigator", "HtmlElement", "DomException", "Clipboard"] }
+web-sys = { version = "0.3", features = ["Window", "Screen", "Performance", "HtmlTextAreaElement", "KeyboardEvent", "Document", "Location", "History", "Storage", "WebSocket", "MessageEvent", "Event", "PageTransitionEvent", "CloseEvent", "HtmlMediaElement", "MediaError", "TimeRanges", "HtmlVideoElement", "HtmlInputElement", "File", "FileList", "Blob", "BlobPropertyBag", "Url", "EventTarget", "DragEvent", "DataTransfer", "Navigator", "HtmlElement", "DomRect", "DomException", "Clipboard"] }
